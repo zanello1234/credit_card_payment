@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de formulario extendida para account.journal -->
+    <record id="view_account_journal_form_credit_card" model="ir.ui.view">
+        <field name="name">account.journal.form.credit.card</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <!-- Agregar checkbox después del campo type -->
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="is_credit_card" 
+                       invisible="type not in ['bank', 'cash']"
+                       string="Es Tarjeta de Crédito"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

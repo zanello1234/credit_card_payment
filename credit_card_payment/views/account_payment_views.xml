@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de formulario extendida para account.payment -->
+    <record id="view_account_payment_form_credit_card" model="ir.ui.view">
+        <field name="name">account.payment.form.credit.card</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <!-- Agregar campo invisible para control -->
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="is_credit_card_journal" invisible="1"/>
+            </xpath>
+            
+            <!-- Agregar campos de tarjeta de crédito en group2 después de partner_bank_id -->
+            <xpath expr="//group[@name='group2']" position="inside">
+                <field name="cc_batch_number" 
+                       string="Lote"
+                       invisible="not is_credit_card_journal"
+                       placeholder="Ej: LOTE001"
+                       readonly="state != 'draft'"/>
+                <field name="cc_coupon_number" 
+                       string="Número de Cupón"
+                       invisible="not is_credit_card_journal"
+                       placeholder="Ej: CUPON12345"
+                       readonly="state != 'draft'"/>
+                <field name="cc_accreditation_date" 
+                       string="Fecha de Acreditación"
+                       invisible="not is_credit_card_journal"
+                       readonly="state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vista de lista extendida para account.payment -->
+    <record id="view_account_payment_tree_credit_card" model="ir.ui.view">
+        <field name="name">account.payment.tree.credit.card</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <!-- Agregar columnas opcionales para tarjetas de crédito -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="cc_batch_number" optional="hide"/>
+                <field name="cc_coupon_number" optional="hide"/>
+                <field name="cc_accreditation_date" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_register_form_inherit_credit_card" model="ir.ui.view">
+        <field name="name">account.payment.register.form.inherit.credit.card</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_date']" position="after">
+                <field name="is_credit_card_journal" invisible="1"/>
+                <field name="cc_batch_number" invisible="not is_credit_card_journal"/>
+                <field name="cc_coupon_number" invisible="not is_credit_card_journal"/>
+                <field name="cc_accreditation_date" invisible="not is_credit_card_journal"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
