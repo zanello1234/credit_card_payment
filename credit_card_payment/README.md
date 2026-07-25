@@ -1,12 +1,12 @@
-# Módulo Credit Card Payment Extension para Odoo 18
+# Módulo Credit Card Payment Extension para Odoo 19
 
-Módulo para gestionar pagos con tarjeta de crédito en Odoo 18, incluyendo campos específicos como lote, número de cupón, fecha de acreditación y gestión de gastos/retenciones en pagos por lote.
+Módulo para gestionar pagos con tarjeta de crédito en Odoo 19, incluyendo campos específicos como lote, número de cupón, fecha de acreditación y gestión de gastos/retenciones en pagos por lote.
 
 ## Características
 
 ### 1. Checkbox en Diarios (Journals)
 - Casilla de verificación "Es Tarjeta de Crédito" en la configuración del diario
-- Visible solo para diarios de tipo banco o efectivo
+- Visible solo para diarios de tipo banco, efectivo o tarjeta de crédito (tipo nativo `credit` de Odoo 19)
 - Permite marcar manualmente qué diarios son para pagos con tarjeta de crédito
 
 ### 2. Campos Adicionales en Pagos Individuales
@@ -97,8 +97,8 @@ credit_card_payment/
 
 ## Versión
 
-- Odoo 18.0
-- Versión del módulo: 1.0.0
+- Odoo 19.0
+- Versión del módulo: 19.0.1.0.0
 
 ## Licencia
 

@@ -8,8 +8,8 @@
         <field name="arch" type="xml">
             <!-- Agregar checkbox después del campo type -->
             <xpath expr="//field[@name='type']" position="after">
-                <field name="is_credit_card" 
-                       invisible="type not in ['bank', 'cash']"
+                <field name="is_credit_card"
+                       invisible="type not in ['bank', 'cash', 'credit']"
                        string="Es Tarjeta de Crédito"/>
             </xpath>
         </field>

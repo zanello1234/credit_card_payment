@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-from odoo import models, fields, api
+from odoo import api, fields, models
 
 
 class CreditCardExpense(models.Model):
@@ -79,14 +78,12 @@ class CreditCardExpense(models.Model):
     
     @api.onchange('expense_type')
     def _onchange_expense_type(self):
-        """Filtra los impuestos según el tipo de gasto."""
-        domain = []
-        if self.expense_type == 'tax':
-            domain = [('type_tax_use', '=', 'sale')]
-        elif self.expense_type == 'retention':
-            domain = [('type_tax_use', '=', 'none'), ('l10n_ar_withholding_payment_type', '=', 'customer')]
-        
-        return {'domain': {'tax_id': domain}}
+        """Clear the selected tax when the expense type changes.
+
+        Returning a dynamic domain from an onchange is not supported since
+        Odoo 17; the tax filtering is left to the user.
+        """
+        self.tax_id = False
 
     @api.onchange('payment_id', 'percentage')
     def _onchange_compute_amount_from_percentage(self):

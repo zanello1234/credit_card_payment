@@ -1,7 +1,6 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Credit Card Payment Extension',
-    'version': '18.0.1.0.6',
+    'version': '19.0.1.0.0',
     'category': 'Accounting',
     'summary': 'Gestión de pagos con tarjeta de crédito: lote, cupón y gastos/retenciones',
     'description': """

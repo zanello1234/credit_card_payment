@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
-from odoo import models, fields, api
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class AccountBatchPayment(models.Model):
@@ -10,7 +10,7 @@ class AccountBatchPayment(models.Model):
         for batch in self:
             if batch.state != 'draft' and batch.has_credit_card_payments:
                 batch.payment_ids.write({'cc_is_settled': False})
-        return super(AccountBatchPayment, self).unlink()
+        return super().unlink()
 
     # Relación con los gastos y retenciones de tarjetas de crédito
     credit_card_expense_ids = fields.One2many(
@@ -76,10 +76,10 @@ class AccountBatchPayment(models.Model):
             credit_account = self.journal_id.default_account_id
 
         if not credit_account:
-            raise models.ValidationError(
+            raise ValidationError(_(
                 "No se pudo determinar la cuenta de contrapartida para los gastos. "
                 "Asegúrese de que el diario o los pagos tengan configurada una cuenta."
-            )
+            ))
 
         # Crear líneas del asiento
         move_lines = []
@@ -141,7 +141,7 @@ class AccountBatchPayment(models.Model):
 
     def validate_batch(self):
         """Sobreescribe validación para crear asiento de gastos automáticamente."""
-        res = super(AccountBatchPayment, self).validate_batch()
+        res = super().validate_batch()
         if self.has_credit_card_payments:
             # Marcar pagos como liquidados
             self.payment_ids.write({'cc_is_settled': True})
@@ -153,7 +153,7 @@ class AccountBatchPayment(models.Model):
 
     def action_cancel(self):
         """Sobreescribe cancelación para desmarcar pagos liquidados."""
-        res = super(AccountBatchPayment, self).action_cancel()
+        res = super().action_cancel()
         for batch in self:
             if batch.has_credit_card_payments:
                 batch.payment_ids.write({'cc_is_settled': False})
